@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <meta name="description" content="Check and decode Indian company CINs and LLP identification numbers in one place.">
+  <title>CIN &amp; LLPIN Checker · FileSure Tools</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 40 40"><path d="M8 12 21 5l12 7-13 7z" fill="currentColor"/><path d="m8 18 12 7 13-7v6l-13 7-12-7z" fill="currentColor" opacity=".8"/><path d="m8 27 12 7 13-7v4l-13 7-12-7z" fill="currentColor" opacity=".55"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M4 5.5c3-1.3 5.8-1 8 1 2.2-2 5-2.3 8-1v13c-3-1.3-5.8-1-8 1-2.2-2-5-2.3-8-1zM12 6.5v13"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7 12h10"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><path d="M12 8v5m0 4h.01"/><circle cx="12" cy="12" r="9"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7m-7 4h7"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="FileSure Tools">
+        <span class="brand-mark"><svg><use href="#mark"/></svg></span>
+        <span class="brand-name">FileSure</span><span class="brand-divider"></span><span class="brand-tool">Tools</span>
+      </div>
+      <button class="guide-button" type="button" id="open-guide"><svg class="icon"><use href="#book"/></svg><span>Format guide</span></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-line"></span> INDIA · BUSINESS TOOLS</div>
+      <h1 id="page-title">CIN &amp; LLPIN checker</h1>
+      <p>Check Indian business identifiers and understand what each one tells you.</p>
+    </section>
+    <div class="workspace">
+      <section class="input-panel panel" aria-labelledby="input-title">
+        <div class="panel-heading">
+          <span class="section-icon"><svg class="icon"><use href="#scan"/></svg></span>
+          <div><h2 id="input-title">Check identifiers</h2><p>Paste one CIN or LLPIN per line.</p></div>
+        </div>
+        <form id="check-form">
+          <label for="identifiers">Identification numbers</label>
+          <div class="editor">
+            <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+            <textarea id="identifiers" spellcheck="false" autocapitalize="characters" autocomplete="off" placeholder="e.g. U74999MH2021PTC123456" aria-describedby="input-help"></textarea>
+          </div>
+          <div class="editor-meta"><span id="input-help">One identifier per line</span><span id="line-count">0 entries</span></div>
+          <div class="actions">
+            <button type="submit" class="primary"><svg class="icon"><use href="#scan"/></svg>Check identifiers<svg class="icon arrow"><use href="#arrow"/></svg></button>
+            <button type="button" class="text-button" id="load-sample">Load sample</button>
+            <button type="button" class="text-button muted" id="clear">Clear</button>
+          </div>
+          <p class="form-message" id="form-message" role="alert" hidden></p>
+        </form>
+      </section>
+      <aside class="reference-panel" aria-labelledby="reference-title">
+        <div class="reference-label"><svg class="icon"><use href="#file"/></svg> QUICK REFERENCE</div>
+        <h2 id="reference-title">Anatomy of a CIN</h2>
+        <p>A 21-character code with six parts.</p>
+        <div class="code-strip" aria-label="Example CIN L17110MH1973PLC019786">
+          <span>L</span><span>17110</span><span>MH</span><span>1973</span><span>PLC</span><span>019786</span>
+        </div>
+        <div class="reference-key"><span><i></i> Listing</span><span><i></i> Industry</span><span><i></i> State</span><span><i></i> Year</span><span><i></i> Type</span><span><i></i> Registration</span></div>
+        <button type="button" class="reference-link" id="open-guide-side">Explore format guide <svg class="icon"><use href="#arrow"/></svg></button>
+      </aside>
+    </div>
+    <section class="results-section" aria-labelledby="results-title">
+      <div class="results-heading">
+        <div><div class="eyebrow small"><span class="eyebrow-line"></span> OUTPUT</div><h2 id="results-title">Results</h2></div>
+        <div id="result-summary" class="summary" aria-live="polite"></div>
+      </div>
+      <div id="results" aria-live="polite"></div>
+    </section>
+    <div class="notice"><svg class="icon"><use href="#info"/></svg><p><strong>About these results.</strong> This tool checks identifier formats locally. A matching format does not confirm registration or current company status. Verify official records with the <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Corporate Affairs</a>.</p></div>
+  </main>
+  <footer class="footer"><div class="shell">FileSure Tools <span>·</span> Indian business identifiers</div></footer>
+  <dialog id="guide-dialog" aria-labelledby="guide-title">
+    <div class="dialog-head"><div><div class="eyebrow small"><span class="eyebrow-line"></span> REFERENCE</div><h2 id="guide-title">Format guide</h2></div><button class="close" type="button" id="close-guide" aria-label="Close format guide">×</button></div>
+    <h3>Corporate Identification Number</h3>
+    <p>A CIN contains 21 characters. Read it from left to right.</p>
+    <dl class="guide-list">
+      <div><dt>1 · L / U</dt><dd>Listed or unlisted</dd></div>
+      <div><dt>2–6 · 17110</dt><dd>Industry code</dd></div>
+      <div><dt>7–8 · MH</dt><dd>State or union territory code</dd></div>
+      <div><dt>9–12 · 1973</dt><dd>Year of incorporation</dd></div>
+      <div><dt>13–15 · PLC</dt><dd>Company type code</dd></div>
+      <div><dt>16–21 · 019786</dt><dd>Registration number</dd></div>
+    </dl>
+    <h3>Limited Liability Partnership ID</h3>
+    <p>An LLPIN is commonly written as <code>AAA-1234</code>. Its state and incorporation year are not encoded in the number. LLPs do not have a company listing status.</p>
+    <p class="guide-source">References: <a href="https://fiuindia.gov.in/pdfs/quicklinks/User_Manual_Reports_FINGate_Portal.pdf#page=70" target="_blank" rel="noopener noreferrer">FIU-IND format manual</a> · <a href="https://www.mca.gov.in/" target="_blank" rel="noopener noreferrer">MCA</a></p>
+  </dialog>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
