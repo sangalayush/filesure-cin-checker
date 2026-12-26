@@ -55,6 +55,4 @@ The common displayed LLPIN pattern is three letters, a hyphen and four digits. L
 - [LLPIN format example](https://www.indiafilings.com/llp-registration/registration-number) — displayed LLPIN pattern.
 - [State code guide](https://learn.cspratik.com/docs/other-resources/state-codes-cin-format/) — state and territory code examples.
 
-## Take-home submission
 
-Publish the site and repository, retain the full AI conversations used for the task, and record the requested video with your screen, face and voice. Demonstrate valid and invalid inputs, explain a design decision and walk through the code. Show an actual AI mistake you caught during your own review.
